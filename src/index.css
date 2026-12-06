@@ -1,0 +1,30 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply bg-paper font-sans text-lagoon-900 antialiased; }
+  h1, h2, h3, h4 { @apply font-display tracking-tight; }
+  :focus-visible { @apply outline-none ring-2 ring-marigold-500 ring-offset-2 ring-offset-paper; }
+  @media (prefers-reduced-motion: reduce) { * { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }
+}
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition active:scale-[.98] disabled:cursor-not-allowed disabled:opacity-50; }
+  .btn-primary { @apply btn bg-lagoon-800 text-white shadow-lift hover:bg-lagoon-700; }
+  .btn-accent { @apply btn bg-marigold-500 text-lagoon-900 hover:bg-marigold-400; }
+  .btn-soft { @apply btn bg-lagoon-50 text-lagoon-800 hover:bg-lagoon-100; }
+  .btn-outline { @apply btn border border-lagoon-200 bg-white text-lagoon-800 hover:border-lagoon-400; }
+  .btn-danger { @apply btn bg-red-50 text-red-700 hover:bg-red-100; }
+  .btn-sm { @apply px-3.5 py-1.5 text-xs; }
+  .card { @apply rounded-2xl border border-lagoon-100 bg-white shadow-lift; }
+  .input { @apply w-full rounded-xl border border-lagoon-200 bg-white px-3.5 py-2.5 text-sm text-lagoon-900 placeholder:text-lagoon-300 transition focus:border-lagoon-500 focus:outline-none focus:ring-2 focus:ring-lagoon-200; }
+  .label { @apply mb-1.5 block text-sm font-semibold text-lagoon-800; }
+  .chip { @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold; }
+  .th { @apply px-4 py-3 text-left text-xs font-semibold text-lagoon-500; }
+  .td { @apply px-4 py-3 text-sm align-middle; }
+  .skeleton { @apply relative overflow-hidden rounded-xl bg-lagoon-100/70; }
+  .skeleton::after { content: ''; @apply absolute inset-0 -translate-x-full animate-shimmer bg-gradient-to-r from-transparent via-white/70 to-transparent; }
+}
