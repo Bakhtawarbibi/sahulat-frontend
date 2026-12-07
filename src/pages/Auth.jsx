@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
 import { Link, Navigate, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import toast from 'react-hot-toast';
-import { Eye, EyeOff } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { Eye, EyeOff, ShieldCheck, Wallet, Clock } from 'lucide-react';
 import api, { errMsg } from '../lib/api';
 import { useAuth } from '../context/AuthContext';
 import { Field, Spinner } from '../components/ui';
@@ -12,20 +13,24 @@ const HOME = { customer: '/bookings', provider: '/provider', admin: '/admin' };
 function Shell({ title, sub, children }) {
   return (
     <div className="wrap grid min-h-[78vh] items-center gap-10 py-10 lg:grid-cols-2">
-      <div className="hidden rounded-[2rem] bg-lagoon-800 p-10 text-white lg:block">
-        <Logo light />
-        <h2 className="mt-14 text-4xl font-extrabold leading-tight">Good help should not be hard to find.</h2>
-        <ul className="mt-8 space-y-4 text-lagoon-200">
-          <li>Every provider is reviewed by our team before taking jobs.</li>
-          <li>Prices are shown up front, before you book.</li>
-          <li>Follow your booking from request to completion.</li>
-        </ul>
-      </div>
-      <div className="mx-auto w-full max-w-md">
+      <motion.div initial={{ opacity: 0, x: -30 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.6 }} className="dots relative hidden overflow-hidden rounded-[2rem] bg-gradient-to-br from-lagoon-700 via-lagoon-800 to-lagoon-900 p-10 text-white shadow-float lg:block">
+        <div className="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full bg-marigold-500/30 blur-3xl animate-blob" />
+        <div className="pointer-events-none absolute -bottom-20 -left-10 h-64 w-64 rounded-full bg-jade-400/25 blur-3xl animate-blob [animation-delay:-5s]" />
+        <div className="relative">
+          <Logo light />
+          <h2 className="mt-14 text-4xl font-extrabold leading-tight">Good help should not be <span className="text-marigold-400">hard to find.</span></h2>
+          <ul className="mt-8 space-y-4 text-lagoon-100">
+            {[[ShieldCheck, 'Every provider is reviewed by our team before taking jobs.'], [Wallet, 'Prices are shown up front, before you book.'], [Clock, 'Follow your booking from request to completion.']].map(([I, t], i) => (
+              <motion.li key={t} initial={{ opacity: 0, x: -14 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.3 + i * 0.12 }} className="flex items-center gap-3"><span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-white/10 text-marigold-400"><I size={18} /></span>{t}</motion.li>
+            ))}
+          </ul>
+        </div>
+      </motion.div>
+      <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.55, delay: 0.1 }} className="card mx-auto w-full max-w-md p-7 sm:p-8">
         <h1 className="text-3xl font-extrabold">{title}</h1>
         <p className="mt-1 text-lagoon-500">{sub}</p>
         <div className="mt-7">{children}</div>
-      </div>
+      </motion.div>
     </div>
   );
 }
@@ -62,7 +67,7 @@ export function Login() {
         {error && <p role="alert" className="rounded-xl bg-red-50 px-4 py-3 text-sm font-medium text-red-700">{error}</p>}
         <button className="btn-primary w-full py-3" disabled={busy}>{busy && <Spinner />} Log in</button>
       </form>
-      <p className="mt-6 text-center text-sm text-lagoon-500">New to Sahulat? <Link to="/register" className="font-bold text-lagoon-800 underline">Create an account</Link></p>
+      <p className="mt-6 text-center text-sm text-lagoon-500">New to Sahulat? <Link to="/register" className="font-bold text-jade-600 underline decoration-marigold-400 decoration-2 underline-offset-4 hover:text-marigold-600">Create an account</Link></p>
     </Shell>
   );
 }
@@ -120,7 +125,7 @@ export function Register() {
             <div>
               <span className="label">Services you offer</span>
               <div className="flex flex-wrap gap-2">
-                {options.map((s) => <button type="button" key={s._id} onClick={() => toggle(s._id)} aria-pressed={pv.services.includes(s._id)} className={`rounded-full border px-3.5 py-1.5 text-sm font-semibold transition ${pv.services.includes(s._id) ? 'border-lagoon-800 bg-lagoon-800 text-white' : 'border-lagoon-200 bg-white text-lagoon-700'}`}>{s.name}</button>)}
+                {options.map((s) => <button type="button" key={s._id} onClick={() => toggle(s._id)} aria-pressed={pv.services.includes(s._id)} className={`rounded-full border px-3.5 py-1.5 text-sm font-semibold transition ${pv.services.includes(s._id) ? 'border-lagoon-700 bg-lagoon-700 text-white shadow-glow' : 'border-lagoon-200 bg-white text-lagoon-700'}`}>{s.name}</button>)}
               </div>
             </div>
             <Field label="Years of experience"><input className="input" type="number" min="0" max="60" value={pv.experience} onChange={(e) => setPv({ ...pv, experience: e.target.value })} /></Field>
@@ -130,7 +135,7 @@ export function Register() {
         {error && <p role="alert" className="rounded-xl bg-red-50 px-4 py-3 text-sm font-medium text-red-700">{error}</p>}
         <button className="btn-primary w-full py-3" disabled={busy}>{busy && <Spinner />} {role === 'provider' ? 'Submit application' : 'Create account'}</button>
       </form>
-      <p className="mt-6 text-center text-sm text-lagoon-500">Already registered? <Link to="/login" className="font-bold text-lagoon-800 underline">Log in</Link></p>
+      <p className="mt-6 text-center text-sm text-lagoon-500">Already registered? <Link to="/login" className="font-bold text-jade-600 underline decoration-marigold-400 decoration-2 underline-offset-4 hover:text-marigold-600">Log in</Link></p>
     </Shell>
   );
 }

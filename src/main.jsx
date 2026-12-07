@@ -11,7 +11,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(
     <BrowserRouter>
       <AuthProvider>
         <App />
-        <Toaster position="top-center" toastOptions={{ style: { borderRadius: '14px', background: '#08282D', color: '#fff', fontSize: '14px' }, success: { iconTheme: { primary: '#FFC145', secondary: '#08282D' } } }} />
+        <Toaster position="top-center" toastOptions={{ style: { borderRadius: '14px', background: '#04372B', color: '#fff', fontSize: '14px', boxShadow: '0 12px 30px -10px rgba(4,55,43,.5)' }, success: { iconTheme: { primary: '#FB923C', secondary: '#04372B' } } }} />
       </AuthProvider>
     </BrowserRouter>
   </React.StrictMode>,

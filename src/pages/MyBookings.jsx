@@ -71,7 +71,7 @@ export default function MyBookings() {
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div><h1 className="text-3xl font-extrabold">My bookings</h1><p className="text-lagoon-500">Status updates appear here automatically.</p></div>
         <div className="flex gap-1 rounded-full bg-white p-1 shadow-lift">
-          {[['active', 'Upcoming'], ['history', 'History']].map(([v, l]) => <button key={v} onClick={() => setTab(v)} className={`rounded-full px-5 py-2 text-sm font-semibold ${tab === v ? 'bg-lagoon-800 text-white' : 'text-lagoon-600'}`}>{l}</button>)}
+          {[['active', 'Upcoming'], ['history', 'History']].map(([v, l]) => <button key={v} onClick={() => setTab(v)} className={`rounded-full px-5 py-2 text-sm font-semibold ${tab === v ? 'bg-gradient-to-br from-jade-500 to-lagoon-800 text-white shadow-glow' : 'text-lagoon-600'}`}>{l}</button>)}
         </div>
       </div>
       <div className="mt-7 space-y-4">

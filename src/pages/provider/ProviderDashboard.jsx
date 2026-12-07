@@ -24,7 +24,7 @@ function Jobs({ bookings, reload }) {
     <div>
       <div className="mb-5 flex flex-wrap gap-2">
         {[['pending', `Requests (${count('pending')})`], ['active', `Active (${count('active')})`], ['done', 'Past jobs'], ['all', 'All']].map(([v, l]) => (
-          <button key={v} onClick={() => setFilter(v)} className={`rounded-full px-4 py-2 text-sm font-semibold ${filter === v ? 'bg-lagoon-800 text-white' : 'bg-white text-lagoon-600 shadow-lift'}`}>{l}</button>
+          <button key={v} onClick={() => setFilter(v)} className={`rounded-full px-4 py-2 text-sm font-semibold ${filter === v ? 'bg-gradient-to-br from-jade-500 to-lagoon-800 text-white shadow-glow' : 'bg-white text-lagoon-600 shadow-lift'}`}>{l}</button>
         ))}
       </div>
       {list.length === 0 ? <EmptyState title={filter === 'pending' ? 'No new requests' : 'Nothing here yet'} text="New booking requests show up here the moment a customer books you." /> : (
@@ -164,7 +164,7 @@ export default function ProviderDashboard() {
         <>
           <div className="mt-6 flex gap-2 overflow-x-auto pb-1">
             {tabs.filter(([k]) => approved || k === 'profile').map(([k, l, Icon]) => (
-              <button key={k} onClick={() => setTab(k)} className={`flex shrink-0 items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold ${(approved ? tab : 'profile') === k ? 'bg-lagoon-800 text-white' : 'bg-white text-lagoon-600 shadow-lift'}`}><Icon size={16} /> {l}</button>
+              <button key={k} onClick={() => setTab(k)} className={`flex shrink-0 items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold ${(approved ? tab : 'profile') === k ? 'bg-gradient-to-br from-jade-500 to-lagoon-800 text-white shadow-glow' : 'bg-white text-lagoon-600 shadow-lift'}`}><Icon size={16} /> {l}</button>
             ))}
           </div>
           <div className="mt-6">

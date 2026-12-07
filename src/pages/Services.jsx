@@ -33,7 +33,7 @@ export default function Services() {
           {text && <button onClick={() => setText('')} aria-label="Clear" className="absolute right-3 top-1/2 -translate-y-1/2 text-lagoon-400"><X size={16} /></button>}
         </div>
         <div className="flex gap-1 rounded-full bg-white p-1 shadow-lift" role="tablist">
-          {tabs.map(([v, l]) => <button key={l} role="tab" aria-selected={category === v} onClick={() => set('category', v)} className={`rounded-full px-5 py-2 text-sm font-semibold transition ${category === v ? 'bg-lagoon-800 text-white' : 'text-lagoon-600 hover:bg-lagoon-50'}`}>{l}</button>)}
+          {tabs.map(([v, l]) => <button key={l} role="tab" aria-selected={category === v} onClick={() => set('category', v)} className={`rounded-full px-5 py-2 text-sm font-semibold transition ${category === v ? 'bg-gradient-to-br from-jade-500 to-lagoon-800 text-white shadow-glow' : 'text-lagoon-600 hover:bg-lagoon-50'}`}>{l}</button>)}
         </div>
         <select value={sort} onChange={(e) => set('sort', e.target.value)} aria-label="Sort" className="input w-full rounded-full md:w-48">
           <option value="">Sort: Featured</option><option value="price_asc">Price: low to high</option><option value="price_desc">Price: high to low</option>

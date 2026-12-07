@@ -19,7 +19,7 @@ const AdminDashboard = lazy(() => import('./pages/admin/AdminDashboard'));
 const NotFound = () => (
   <div className="wrap grid min-h-[60vh] place-items-center text-center">
     <div>
-      <p className="font-display text-7xl font-extrabold text-lagoon-200">404</p>
+      <p className="font-display text-8xl font-extrabold text-gradient animate-float">404</p>
       <h1 className="mt-2 text-2xl font-extrabold">This page has moved or never existed</h1>
       <Link to="/" className="btn-primary mt-6">Back to home</Link>
     </div>
@@ -32,7 +32,7 @@ export default function App() {
   return (
     <div className="flex min-h-screen flex-col">
       <Navbar />
-      <main className="flex-1">
+      <main key={pathname} className="page-in flex-1">
         <Suspense fallback={<PageLoader />}>
           <Routes>
             <Route path="/" element={<Home />} />

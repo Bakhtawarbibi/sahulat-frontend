@@ -4,27 +4,47 @@
 
 @layer base {
   html { scroll-behavior: smooth; }
-  body { @apply bg-paper font-sans text-lagoon-900 antialiased; }
+  body {
+    @apply bg-paper font-sans text-lagoon-900 antialiased;
+    background-image:
+      radial-gradient(60rem 40rem at 90% -10%, rgba(16,185,129,.10), transparent 60%),
+      radial-gradient(50rem 36rem at -10% 20%, rgba(249,115,22,.07), transparent 60%);
+    background-attachment: fixed;
+  }
   h1, h2, h3, h4 { @apply font-display tracking-tight; }
+  ::selection { background: #FDBA74; color: #04372B; }
   :focus-visible { @apply outline-none ring-2 ring-marigold-500 ring-offset-2 ring-offset-paper; }
-  @media (prefers-reduced-motion: reduce) { * { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-thumb { background: #B9E6CE; border-radius: 999px; border: 2px solid #F6FBF8; }
+  ::-webkit-scrollbar-thumb:hover { background: #8CCFAE; }
+  @media (prefers-reduced-motion: reduce) { * { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }
 }
 
 @layer components {
   .wrap { @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8; }
-  .btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition active:scale-[.98] disabled:cursor-not-allowed disabled:opacity-50; }
-  .btn-primary { @apply btn bg-lagoon-800 text-white shadow-lift hover:bg-lagoon-700; }
-  .btn-accent { @apply btn bg-marigold-500 text-lagoon-900 hover:bg-marigold-400; }
-  .btn-soft { @apply btn bg-lagoon-50 text-lagoon-800 hover:bg-lagoon-100; }
-  .btn-outline { @apply btn border border-lagoon-200 bg-white text-lagoon-800 hover:border-lagoon-400; }
-  .btn-danger { @apply btn bg-red-50 text-red-700 hover:bg-red-100; }
+
+  .btn { @apply relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-full px-5 py-2.5 text-sm font-semibold transition duration-300 hover:-translate-y-0.5 active:translate-y-0 active:scale-[.97] disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0; }
+  .btn::after { content: ''; @apply pointer-events-none absolute inset-y-0 left-0 w-1/3 -translate-x-[120%] bg-white/30 opacity-0; }
+  .btn:hover::after { opacity: 1; animation: sheen .9s ease; }
+  .btn-primary { @apply btn bg-gradient-to-br from-jade-500 via-lagoon-700 to-lagoon-800 text-white shadow-lift hover:shadow-glow; }
+  .btn-accent { @apply btn bg-gradient-to-br from-marigold-400 to-marigold-500 text-lagoon-900 shadow-lift hover:shadow-glowOrange; }
+  .btn-soft { @apply btn bg-lagoon-50 text-lagoon-700 ring-1 ring-inset ring-lagoon-100 hover:bg-lagoon-100; }
+  .btn-outline { @apply btn border border-lagoon-200 bg-white text-lagoon-800 hover:border-jade-500 hover:text-lagoon-700; }
+  .btn-danger { @apply btn bg-red-50 text-red-700 ring-1 ring-inset ring-red-100 hover:bg-red-100; }
   .btn-sm { @apply px-3.5 py-1.5 text-xs; }
-  .card { @apply rounded-2xl border border-lagoon-100 bg-white shadow-lift; }
-  .input { @apply w-full rounded-xl border border-lagoon-200 bg-white px-3.5 py-2.5 text-sm text-lagoon-900 placeholder:text-lagoon-300 transition focus:border-lagoon-500 focus:outline-none focus:ring-2 focus:ring-lagoon-200; }
+
+  .card { @apply rounded-2xl border border-lagoon-100 bg-white/95 shadow-lift transition duration-300; }
+  .card-hover { @apply hover:-translate-y-1.5 hover:border-jade-400/60 hover:shadow-float; }
+
+  .input { @apply w-full rounded-xl border border-lagoon-200 bg-white px-3.5 py-2.5 text-sm text-lagoon-900 placeholder:text-lagoon-300 transition duration-200 hover:border-lagoon-300 focus:border-jade-500 focus:outline-none focus:ring-4 focus:ring-jade-500/15; }
   .label { @apply mb-1.5 block text-sm font-semibold text-lagoon-800; }
   .chip { @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold; }
-  .th { @apply px-4 py-3 text-left text-xs font-semibold text-lagoon-500; }
+  .th { @apply px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-lagoon-500; }
   .td { @apply px-4 py-3 text-sm align-middle; }
   .skeleton { @apply relative overflow-hidden rounded-xl bg-lagoon-100/70; }
   .skeleton::after { content: ''; @apply absolute inset-0 -translate-x-full animate-shimmer bg-gradient-to-r from-transparent via-white/70 to-transparent; }
+
+  .text-gradient { @apply bg-gradient-to-r from-jade-500 via-lagoon-700 to-marigold-500 bg-clip-text text-transparent; background-size: 200% 200%; animation: gradientShift 6s ease infinite; }
+  .page-in { animation: fadeUp .5s ease-out both; }
+  .dots { background-image: radial-gradient(rgba(255,255,255,.14) 1px, transparent 1px); background-size: 22px 22px; }
 }

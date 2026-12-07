@@ -18,7 +18,7 @@ const Table = ({ heads, children }) => (
   <div className="card overflow-x-auto"><table className="w-full min-w-[640px]"><thead className="border-b border-lagoon-100 bg-lagoon-50/60"><tr>{heads.map((h) => <th key={h} className="th">{h}</th>)}</tr></thead><tbody className="divide-y divide-lagoon-100">{children}</tbody></table></div>
 );
 const Loading = () => <div className="space-y-3">{[0, 1, 2, 3].map((i) => <Skeleton key={i} className="h-16" />)}</div>;
-const Pills = ({ value, onChange, options }) => <div className="mb-5 flex flex-wrap gap-2">{options.map(([v, l]) => <button key={v} onClick={() => onChange(v)} className={`rounded-full px-4 py-2 text-sm font-semibold ${value === v ? 'bg-lagoon-800 text-white' : 'bg-white text-lagoon-600 shadow-lift'}`}>{l}</button>)}</div>;
+const Pills = ({ value, onChange, options }) => <div className="mb-5 flex flex-wrap gap-2">{options.map(([v, l]) => <button key={v} onClick={() => onChange(v)} className={`rounded-full px-4 py-2 text-sm font-semibold ${value === v ? 'bg-gradient-to-br from-jade-500 to-lagoon-800 text-white shadow-glow' : 'bg-white text-lagoon-600 shadow-lift'}`}>{l}</button>)}</div>;
 const SearchBox = ({ value, onChange, placeholder }) => <div className="relative mb-5 max-w-sm"><Search size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-lagoon-400" /><input className="input rounded-full pl-10" placeholder={placeholder} value={value} onChange={(e) => onChange(e.target.value)} aria-label={placeholder} /></div>;
 
 export function ProvidersTab({ onChange }) {
