@@ -4,8 +4,7 @@ import {
   Zap, Wrench, Sparkles, Snowflake, PaintBucket, WashingMachine, Hammer, Bug, Stethoscope, Video,
   HeartPulse, FlaskConical, Activity, Ambulance, Pill, Star, X, Loader2, Inbox,
 } from 'lucide-react';
-import { STATUS, PAYMENT } from '../lib/format';
-
+import { STATUS, PAYMENT } from '../../lib/format';
 const ICONS = { Zap, Wrench, Sparkles, Snowflake, PaintBucket, WashingMachine, Hammer, Bug, Stethoscope, Video, HeartPulse, FlaskConical, Activity, Ambulance, Pill };
 export const ICON_NAMES = Object.keys(ICONS);
 
